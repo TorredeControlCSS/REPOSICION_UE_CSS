@@ -430,8 +430,12 @@ function jsonp0(params,opt){
   s.src=API+'?'+Object.keys(q).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(q[k]==null?'':q[k])).join('&');
   const fin=()=>{delete window[cb];s.remove();clearTimeout(tm);};
   const tm=setTimeout(()=>{fin();if(intento<reint)jsonp0(params,Object.assign({},opt,{intento:intento+1})).then(res,rej);else rej(new Error('Sin respuesta del servidor. Revise su conexión e intente de nuevo.'));},to);
-  window[cb]=r=>{fin();if(r&&r.ok)res(r);else{const m=r&&r.error||'Error desconocido';if(m==='SESION_VENCIDA')sesionVencida();rej(new Error(m));}};
-  s.onerror=()=>{fin();if(intento<reint)setTimeout(()=>jsonp0(params,Object.assign({},opt,{intento:intento+1})).then(res,rej),1500);else rej(new Error('No se pudo contactar al servidor.'));};
+  const resp=r=>{if(r&&r.ok)res(r);else{const m=r&&r.error||'Error desconocido';if(m==='SESION_VENCIDA')sesionVencida();rej(new Error(m));}};
+  window[cb]=r=>{fin();resp(r);};
+  /* Respaldo: en teléfonos con cuentas de Google abiertas en el navegador, Google puede responder con su
+     página de cuentas y el <script> falla. Se repite el mismo pedido sin cookies (anónimo), que sí responde. */
+  s.onerror=()=>{fin();fetch(s.src,{credentials:'omit',cache:'no-store'}).then(x=>x.text()).then(t=>{const i=t.indexOf('('),j=t.lastIndexOf(')');if(i<0||j<=i)throw new Error('sin datos');return JSON.parse(t.slice(i+1,j));}).then(resp).catch(()=>fallo());};
+  const fallo=()=>{if(intento<reint)setTimeout(()=>jsonp0(params,Object.assign({},opt,{intento:intento+1})).then(res,rej),1500);else rej(new Error('No se pudo contactar al servidor.'));};
   document.head.appendChild(s);});
 }
 async function postJson(body){
