@@ -153,6 +153,58 @@ td input:disabled{background:#f3f3f3;color:#333}
 #tourNav{display:flex;align-items:center;gap:8px;margin-top:12px}#tourPaso{font-size:11px;color:var(--txt2)}
 .btn-plano{background:transparent;border:none;color:var(--txt2);text-decoration:underline;padding:6px 4px}
 #tourNext{background:var(--az);color:#fff;font-weight:700;border-color:var(--az);padding:7px 14px}
+/* ---------- TELÉFONOS (≤700 px): misma página, acomodada a pantalla angosta ---------- */
+@media(max-width:700px){
+ body{font-size:14px;-webkit-text-size-adjust:100%}
+ input,select,textarea{font-size:16px}               /* 16 px evita que iPhone haga zoom al tocar un campo */
+ button{min-height:38px}
+ .top{padding:8px 10px;gap:8px}.top img{width:32px;height:32px}
+ .top .t1{font-size:13.5px}.top .t2{display:none}
+ .top .who{font-size:11.5px;line-height:1.4}
+ .hper{font-size:11.5px;line-height:1.4}
+ .wrap{padding:6px}.view{padding:6px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .tabs::-webkit-scrollbar{display:none}
+ .tab{padding:10px 12px;white-space:nowrap;font-size:13.5px;flex:0 0 auto}
+ .tabs .sp{display:none}.tabs .tbtn{white-space:nowrap;flex:0 0 auto;font-size:12.5px}
+ .ctrl{gap:6px}
+ .ctrl>label{flex:0 0 auto}
+ .ctrl select{flex:1 1 55%;min-width:0;max-width:100%!important}
+ .ctrl input:not([type=checkbox]):not([type=radio]){flex:1 1 100%;width:100%!important;min-width:0}
+ .ctrl>span:not(.note):not(.chips):not(.chk){display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
+ .acw{display:block;width:100%}.ac-panel{width:100%;max-width:100%}
+ .kpis{grid-template-columns:1fr 1fr;gap:6px}.kpis.sm{grid-template-columns:1fr 1fr}
+ .kpi .v{font-size:18px}
+ .rep-head{flex-direction:column;align-items:flex-start}
+ .st-a button{flex:1 1 100%}button.big{width:100%}
+ .rep-send{min-width:0;text-align:left}
+ .ph{font-size:13px}.ph small{width:100%;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ph small button{min-height:30px}
+ .tw{max-height:70vh}
+ .tw td:first-child,.tw th:first-child{position:sticky;left:0;z-index:1;background:#fff}
+ .tw th:first-child{z-index:3;background:var(--sub)}
+ .cbox{height:240px}.cbox.t{height:320px}
+ .modal{width:calc(100vw - 12px);max-height:92vh}
+ .toast{left:8px;right:8px;bottom:10px;max-width:none}
+ .login{margin:14px 8px}.login-alt{margin-top:-6px}
+ .sub{flex-wrap:nowrap;overflow-x:auto}.sub div{white-space:nowrap;flex:0 0 auto}
+ #dsUeL{grid-template-columns:1fr!important}
+ /* Reportar: cada renglón como tarjeta, con la casilla de consumo a la vista (sin deslizar la tabla) */
+ #tCarga .tw{max-height:none;overflow:visible;border:none}
+ #tCarga table,#tCarga tbody,#tCarga tr,#tCarga td{display:block;width:100%}
+ #tCarga thead{display:none}
+ #tCarga tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:9px 10px;margin-bottom:8px}
+ #tCarga tr.flag{background:#fdecea;border-color:#e6a39e}#tCarga tr.mod{background:#eef6ee;border-color:#b9dcc2}
+ #tCarga td{border:none;padding:0;background:transparent!important;position:static;text-align:left;white-space:normal;font-size:13px}
+ #tCarga td::before{content:attr(data-l);display:block;font-family:"Segoe UI",Tahoma,sans-serif;font-size:11px;color:#6b7a88;margin-bottom:1px}
+ #tCarga td:nth-child(1),#tCarga td:nth-child(2),#tCarga td:nth-child(3),#tCarga td:nth-child(8){grid-column:1/-1}
+ #tCarga td:nth-child(1)::before,#tCarga td:nth-child(2)::before,#tCarga td:nth-child(3)::before{display:none}
+ #tCarga td:nth-child(1){font-family:Consolas,monospace;font-weight:700;color:#1e5a9e}
+ #tCarga td:nth-child(2){font-weight:600;font-size:13.5px}
+ #tCarga td:nth-child(3){font-size:11.5px;color:#6b7a88}
+ #tCarga td[colspan]{grid-column:1/-1}#tCarga td[colspan]::before{display:none}
+ #tCarga input.n{width:100%;font-size:17px;padding:8px}
+ #tCarga input.just{min-width:0;width:100%}
+}
 </style></head><body>
 <div class="top"><img src="icons/icon-192.png" alt="CSS">
  <div><div class="t1">Registro de Consumos por Unidad Ejecutora</div><div class="t2">Dirección Nacional de Logística · Caja de Seguro Social</div></div>
@@ -404,7 +456,7 @@ function table(el,cols,rows,opt={}){
  const sh=so.slice(0,s.lim);
  let h='<div class="tw"><table><thead><tr>'+cols.map((c,i)=>'<th data-i="'+i+'">'+c.l+(s.k===c.k&&!c.ns?'<span class="ar">'+(s.d>0?'▲':'▼')+'</span>':'')+'</th>').join('')+'</tr></thead><tbody>';
  if(!rows.length)h+='<tr><td colspan="'+cols.length+'" class="note" style="padding:10px">'+(opt.vacio||'Sin registros para el filtro.')+'</td></tr>';
- sh.forEach((r,i)=>{h+='<tr data-i="'+i+'" class="'+(opt.click?'clk ':'')+(opt.cls?opt.cls(r):'')+'">'+cols.map(c=>'<td class="'+(c.t==='n'?'n':'')+'">'+(c.f?c.f(r[c.k],r):esc(r[c.k]))+'</td>').join('')+'</tr>';});
+ sh.forEach((r,i)=>{h+='<tr data-i="'+i+'" class="'+(opt.click?'clk ':'')+(opt.cls?opt.cls(r):'')+'">'+cols.map(c=>'<td class="'+(c.t==='n'?'n':'')+'" data-l="'+esc(String(c.l).replace(/<[^>]*>/g,''))+'">'+(c.f?c.f(r[c.k],r):esc(r[c.k]))+'</td>').join('')+'</tr>';});
  h+='</tbody></table></div>';if(so.length>s.lim)h+='<div style="margin-top:6px"><button data-more>Mostrar más ('+s.lim+' de '+so.length+')</button></div>';
  el.innerHTML=h;
  el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const c=cols[+th.dataset.i];if(c.ns)return;if(s.k===c.k)s.d*=-1;else{s.k=c.k;s.d=c.t==='n'?-1:1;}table(el,cols,rows,Object.assign({},opt,{reset:false}));});
